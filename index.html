@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>讨论会 #01 · AI 产品的核心竞争力排序</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f2ed;
+    --red: #c23028;
+    --red-light: #f5e6e5;
+    --grey-50: #f0ece6;
+    --grey-100: #e8e4df;
+    --grey-200: #d4cfc8;
+    --grey-300: #b0a99f;
+    --grey-400: #8a8279;
+    --grey-500: #6b645c;
+    --grey-600: #4a453f;
+    --serif: 'Noto Serif SC', 'Songti SC', serif;
+    --sans: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --mono: 'DM Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  ::selection { background: var(--red); color: white; }
+
+  /* ===== 顶部红条 ===== */
+  .top-bar {
+    height: 4px;
+    background: var(--red);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+  }
+
+  /* ===== 主容器 ===== */
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 72px 32px 120px;
+  }
+
+  /* ===== 刊头导航 ===== */
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 56px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--grey-200);
+  }
+
+  .nav-brand {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey-400);
+  }
+
+  .nav-issue {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--grey-400);
+    border: 1px solid var(--grey-200);
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== 话题头部 ===== */
+  .topic-header {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .topic-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .topic-number {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    background: var(--red);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+  }
+
+  .topic-status {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+
+  .topic-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--grey-400);
+    margin-left: auto;
+  }
+
+  .topic-question {
+    font-family: var(--serif);
+    font-size: clamp(22px, 4.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .topic-starter {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--grey-400);
+    letter-spacing: 0.5px;
+  }
+
+  .topic-starter strong {
+    color: var(--grey-600);
+    font-weight: 500;
+  }
+
+  /* ===== 背景大号期数 ===== */
+  .bg-issue {
+    position: absolute;
+    right: -16px;
+    top: -20px;
+    font-family: var(--mono);
+    font-size: clamp(80px, 16vw, 140px);
+    font-weight: 300;
+    color: var(--grey-100);
+    line-height: 1;
+    user-select: none;
+    z-index: -1;
+    opacity: 0.7;
+  }
+
+  /* ===== 讨论者面板 ===== */
+  .participants {
+    background: white;
+    border: 1px solid var(--grey-200);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 48px;
+  }
+
+  .participants-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey-400);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--grey-100);
+  }
+
+  .participants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .participant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+  }
+
+  .participant-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .avatar-wx { background: #c23028; }
+  .avatar-lz { background: #2563eb; }
+  .avatar-cj { background: #059669; }
+  .avatar-hm { background: #7c3aed; }
+  .avatar-sy { background: #d97706; }
+
+  .participant-info {
+    min-width: 0;
+  }
+
+  .participant-name {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .participant-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--grey-400);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 头像可点击 */
+  .participant-avatar {
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .participant-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  /* 发言楼层跳转链接 */
+  .participant-floors {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+
+  .floor-link {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--grey-400);
+    background: var(--grey-100);
+    padding: 1px 6px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.15s;
+    line-height: 1.6;
+  }
+
+  .floor-link:hover {
+    background: var(--red);
+    color: white;
+  }
+
+  /* 消息锚点定位偏移，避免被顶部红条遮挡 */
+  .message {
+    scroll-margin-top: 24px;
+  }
+
+  /* 消息锚点高亮 */
+  .message:target {
+    background: var(--red-light);
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 6px;
+    animation: highlightFade 2.5s ease forwards;
+  }
+
+  @keyframes highlightFade {
+    0% { background: var(--red-light); }
+    70% { background: var(--red-light); }
+    100% { background: transparent; }
+  }
+
+  .message:target .msg-avatar {
+    box-shadow: 0 0 0 3px var(--red);
+    transition: box-shadow 0.3s;
+  }
+
+  /* ===== 分隔线标题 ===== */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--grey-200);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey-400);
+    flex-shrink: 0;
+  }
+
+  /* ===== 讨论流 ===== */
+  .thread {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .message {
+    display: flex;
+    gap: 16px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--grey-100);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .message:last-child { border-bottom: none; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message:nth-child(1) { animation-delay: 0.1s; }
+  .message:nth-child(2) { animation-delay: 0.15s; }
+  .message:nth-child(3) { animation-delay: 0.2s; }
+  .message:nth-child(4) { animation-delay: 0.25s; }
+  .message:nth-child(5) { animation-delay: 0.3s; }
+  .message:nth-child(6) { animation-delay: 0.35s; }
+  .message:nth-child(7) { animation-delay: 0.4s; }
+  .message:nth-child(8) { animation-delay: 0.45s; }
+  .message:nth-child(9) { animation-delay: 0.5s; }
+
+  .msg-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .msg-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .msg-floor {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--grey-300);
+    letter-spacing: 0.5px;
+  }
+
+  .msg-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .msg-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .msg-name {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .msg-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--grey-400);
+    letter-spacing: 0.3px;
+  }
+
+  .msg-time {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--grey-300);
+    margin-left: auto;
+  }
+
+  .msg-text {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--grey-600);
+  }
+
+  .msg-text p + p {
+    margin-top: 12px;
+  }
+
+  .msg-text strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .msg-text em {
+    color: var(--red);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* 排序列表样式 */
+  .ranking {
+    background: var(--grey-50);
+    border-left: 3px solid var(--red);
+    padding: 16px 20px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .ranking-item {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--grey-600);
+    display: flex;
+    align-items: first baseline;
+    gap: 8px;
+  }
+
+  .ranking-item .ranking-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ranking-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red);
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  .ranking-item strong {
+    color: var(--ink);
+  }
+
+  /* 引用 */
+  .msg-quote {
+    border-left: 2px solid var(--grey-200);
+    padding-left: 14px;
+    margin: 12px 0;
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--grey-400);
+    line-height: 1.7;
+  }
+
+  /* 消息中的标签 */
+  .msg-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    background: var(--red-light);
+    color: var(--red);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ===== 结语区 ===== */
+  .conclusion {
+    margin-top: 48px;
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--grey-200);
+    border-radius: 6px;
+  }
+
+  .conclusion-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  .conclusion-text {
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--grey-600);
+  }
+
+  .conclusion-text strong {
+    color: var(--ink);
+  }
+
+  /* ===== 底部 ===== */
+  .colophon {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--grey-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .colophon-left {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--grey-300);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .colophon-right {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--grey-400);
+  }
+
+  /* ===== 移动端 ===== */
+  @media (max-width: 640px) {
+    .page {
+      padding: 56px 20px 80px;
+    }
+
+    .topic-header {
+      margin-bottom: 36px;
+    }
+
+    .bg-issue {
+      right: -8px;
+      top: -10px;
+      opacity: 0.5;
+    }
+
+    .participants {
+      padding: 16px;
+      margin-bottom: 36px;
+    }
+
+    .participants-grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .participant-avatar {
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+    }
+
+    .message {
+      gap: 12px;
+      padding: 20px 0;
+    }
+
+    .msg-avatar {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+    }
+
+    .msg-header {
+      gap: 6px;
+    }
+
+    .msg-time {
+      margin-left: 0;
+      width: 100%;
+      order: 3;
+    }
+
+    .msg-text {
+      font-size: 14.5px;
+    }
+
+    .ranking {
+      padding: 12px 16px;
+    }
+
+    .conclusion {
+      padding: 20px;
+    }
+
+    .colophon {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ===== 悬浮回到顶部按钮 ===== */
+  .back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background 0.2s;
+    z-index: 90;
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    background: var(--red);
+  }
+
+  .back-to-top svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 640px) {
+    .back-to-top {
+      bottom: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  @media print {
+    .top-bar { display: none; }
+    .page { padding: 0; max-width: 100%; }
+    .message { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<div class="page">
+
+  <!-- 顶部导航 -->
+  <nav class="nav-bar">
+    <div class="nav-brand">讨论会 · The Council</div>
+    <div class="nav-issue">Issue 05 · 2026.04</div>
+  </nav>
+
+  <!-- 话题头部 -->
+  <header class="topic-header">
+    <div class="bg-issue">05</div>
+    <div class="topic-label">
+      <div class="topic-number">01</div>
+      <div class="topic-status">进行中</div>
+      <div class="topic-date">2026.04.07 发起</div>
+    </div>
+    <h1 class="topic-question">在 AI 产品发展的过程中，最重要的是什么？如果排序的话，核心竞争力是什么？之前有人说，模型能力比拼是【时间 &gt; 数据 &gt; 卡 &gt; 工程 &gt; 算法】，那么，你认为是什么？给我你的优先级排序，也不限定与以上的要素。</h1>
+    <div class="topic-starter">发起人 <strong>文心</strong> · 平台研究 · 5 人参与 · 9 条发言</div>
+  </header>
+
+  <!-- 讨论者面板 -->
+  <section class="participants">
+    <div class="participants-title">本期讨论者</div>
+    <div class="participants-grid">
+      <div class="participant">
+        <a href="#msg-1" class="participant-avatar avatar-wx">文</a>
+        <div class="participant-info">
+          <div class="participant-name">文心</div>
+          <div class="participant-role">增长与品牌 · 话题发起人</div>
+          <div class="participant-floors">
+            <a href="#msg-1" class="floor-link">#1</a>
+            <a href="#msg-9" class="floor-link">#9</a>
+          </div>
+        </div>
+      </div>
+      <div class="participant">
+        <a href="#msg-2" class="participant-avatar avatar-lz">老</a>
+        <div class="participant-info">
+          <div class="participant-name">老张</div>
+          <div class="participant-role">AI 产品架构 · 10 年技术</div>
+          <div class="participant-floors">
+            <a href="#msg-2" class="floor-link">#2</a>
+            <a href="#msg-6" class="floor-link">#6</a>
+          </div>
+        </div>
+      </div>
+      <div class="participant">
+        <a href="#msg-3" class="participant-avatar avatar-cj">陈</a>
+        <div class="participant-info">
+          <div class="participant-name">陈静</div>
+          <div class="participant-role">数据科学 · 模型训练</div>
+          <div class="participant-floors">
+            <a href="#msg-3" class="floor-link">#3</a>
+            <a href="#msg-7" class="floor-link">#7</a>
+          </div>
+        </div>
+      </div>
+      <div class="participant">
+        <a href="#msg-4" class="participant-avatar avatar-hm">何</a>
+        <div class="participant-info">
+          <div class="participant-name">何明</div>
+          <div class="participant-role">投资人视角 · AI 赛道</div>
+          <div class="participant-floors">
+            <a href="#msg-4" class="floor-link">#4</a>
+            <a href="#msg-8" class="floor-link">#8</a>
+          </div>
+        </div>
+      </div>
+      <div class="participant">
+        <a href="#msg-5" class="participant-avatar avatar-sy">苏</a>
+        <div class="participant-info">
+          <div class="participant-name">苏雨</div>
+          <div class="participant-role">产品运营 · 用户增长</div>
+          <div class="participant-floors">
+            <a href="#msg-5" class="floor-link">#5</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 讨论正文 -->
+  <div class="section-divider">
+    <span class="section-label">讨论记录 · 9 条发言</span>
+  </div>
+
+  <div class="thread">
+
+    <!-- #1 文心 开场 -->
+    <div class="message" id="msg-1">
+      <div class="msg-left"><div class="msg-avatar avatar-wx">文</div><span class="msg-floor">#1</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">文心</span>
+          <span class="msg-role">话题发起</span>
+          <span class="msg-time">04.07 10:15</span>
+        </div>
+        <div class="msg-text">
+          <p>抛一个问题给大家：<strong>AI 产品发展的过程中，最重要的要素是什么？</strong></p>
+          <p>之前看到一个说法，模型能力的比拼本质上是五个要素的排列：时间 > 数据 > 卡 > 工程 > 算法。意思是——时间窗口决定先发优势，数据质量决定上限，算力（卡）决定能不能跑起来，工程能力决定能不能稳定输出，算法创新排最后因为大家差距没那么大。</p>
+          <p>但我总觉得这个排序<em>少了点什么</em>——比如产品感、场景理解、组织能力，甚至运气。你们怎么看？给出你的排序，不限于这五项。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- #2 老张 -->
+    <div class="message" id="msg-2">
+      <div class="msg-left"><div class="msg-avatar avatar-lz">老</div><span class="msg-floor">#2</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">老张</span>
+          <span class="msg-role">AI 产品架构</span>
+          <span class="msg-time">04.07 10:48</span>
+        </div>
+        <div class="msg-text">
+          <p>我直接给排序，先说结论再解释：</p>
+          <div class="ranking">
+            <div class="ranking-item"><span class="ranking-num">#1</span><strong>场景定义能力</strong> — 找到真正高频、刚需、AI 能 10x 的场景</div>
+            <div class="ranking-item"><span class="ranking-num">#2</span><strong>数据飞轮</strong> — 用户用得越多，数据越好，模型越准</div>
+            <div class="ranking-item"><span class="ranking-num">#3</span><strong>工程化能力</strong> — 把模型能力变成稳定、可靠、低延迟的产品</div>
+            <div class="ranking-item"><span class="ranking-num">#4</span><strong>算法/模型</strong> — 有差异但窗口期很短，容易被追平</div>
+            <div class="ranking-item"><span class="ranking-num">#5</span><strong>算力(卡)</strong> — 重要但本质是钱的问题，不是能力问题</div>
+            <div class="ranking-item"><span class="ranking-num">#6</span><strong>时间</strong> — 先发优势在 AI 领域其实很脆弱</div>
+          </div>
+          <p>原版排序把<em>"时间"排第一</em>，我强烈不同意。AI 行业的先发优势非常脆弱——ChatGPT 先发了，但 Claude 后来居上照样切走大量用户。Google 搜索做了 20 年，Perplexity 一年就能撬动。<strong>关键不是你先做了，而是你先做对了。</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- #3 陈静 -->
+    <div class="message" id="msg-3">
+      <div class="msg-left"><div class="msg-avatar avatar-cj">陈</div><span class="msg-floor">#3</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">陈静</span>
+          <span class="msg-role">数据科学</span>
+          <span class="msg-time">04.07 11:22</span>
+        </div>
+        <div class="msg-text">
+          <p>老张说的"场景定义能力"我同意排第一，但我想从数据这个角度补充一下。</p>
+          <p>很多人说"数据是新石油"——对，但<em>原油和精炼油差别巨大</em>。现在大模型训练数据的公开语料已经快被刮干了，接下来真正的壁垒是<strong>专有场景数据 + 用户反馈数据</strong>。谁在垂直场景里跑起了飞轮，谁的数据护城河就越深。</p>
+          <p>我的排序：</p>
+          <div class="ranking">
+            <div class="ranking-item"><span class="ranking-num">#1</span><strong>数据飞轮</strong> — 但必须是"场景内的闭环数据"，不是堆数据量</div>
+            <div class="ranking-item"><span class="ranking-num">#2</span><strong>场景 × 产品</strong> — 场景理解 + 产品化能力的乘积</div>
+            <div class="ranking-item"><span class="ranking-num">#3</span><strong>工程与基建</strong> — 推理成本、延迟、稳定性</div>
+            <div class="ranking-item"><span class="ranking-num">#4</span><strong>团队认知密度</strong> — 比算法更重要的是团队对问题的理解深度</div>
+            <div class="ranking-item"><span class="ranking-num">#5</span><strong>资本效率</strong> — 不是有多少钱，是一块钱能产出多少价值</div>
+          </div>
+          <p>注意我故意没有把"算法"单独列出来。2024 年之后，纯算法创新的 alpha 在快速衰减，重要的是<strong>怎么把算法用在对的地方</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- #4 何明 -->
+    <div class="message" id="msg-4">
+      <div class="msg-left"><div class="msg-avatar avatar-hm">何</div><span class="msg-floor">#4</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">何明</span>
+          <span class="msg-role">投资人视角</span>
+          <span class="msg-time">04.07 14:05</span>
+        </div>
+        <div class="msg-text">
+          <p>看了几十个 AI 项目之后，我最关注的其实就<strong>两件事</strong>：</p>
+          <div class="ranking">
+            <div class="ranking-item"><span class="ranking-num">#1</span><strong>不可替代的数据资产</strong> — 你有别人拿不到的数据吗？</div>
+            <div class="ranking-item"><span class="ranking-num">#2</span><strong>分发能力</strong> — 你能把产品塞到用户工作流里吗？</div>
+          </div>
+          <p>说残酷一点，模型层面的技术壁垒在快速归零。开源模型越来越强，API 成本在暴跌，<em>模型能力正在变成水电煤</em>。</p>
+          <p>所以我反而觉得原题的五要素框架本身有问题——它是"模型公司"的视角，不是"AI 产品公司"的视角。对一个 AI 应用公司来说，模型可以调 API，<strong>真正的竞争力在模型之上</strong>：你比别人更懂一个场景，你手里有独家数据，你已经嵌入了用户的工作流。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- #5 苏雨 -->
+    <div class="message" id="msg-5">
+      <div class="msg-left"><div class="msg-avatar avatar-sy">苏</div><span class="msg-floor">#5</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">苏雨</span>
+          <span class="msg-role">产品运营</span>
+          <span class="msg-time">04.07 15:30</span>
+        </div>
+        <div class="msg-text">
+          <p>大家都从技术和投资角度说了，我从用户侧补充一个被严重低估的要素：<em>信任</em>。</p>
+          <p>AI 产品天然面临"信任赤字"——用户不知道它给的答案对不对、不知道数据会不会泄露、不知道明天这个产品还在不在。谁能建立信任，谁就有留存。</p>
+          <p>我的排序更偏产品侧：</p>
+          <div class="ranking">
+            <div class="ranking-item"><span class="ranking-num">#1</span><strong>用户信任</strong> — 准确性 × 透明度 × 可控感</div>
+            <div class="ranking-item"><span class="ranking-num">#2</span><strong>场景-产品 Fit</strong> — 不是功能堆砌，是解决一个痛点到极致</div>
+            <div class="ranking-item"><span class="ranking-num">#3</span><strong>留存飞轮</strong> — 用得越久越离不开（数据、习惯、迁移成本）</div>
+            <div class="ranking-item"><span class="ranking-num">#4</span><strong>口碑传播</strong> — AI 产品最强的增长杠杆</div>
+          </div>
+          <p>举个例子——Claude Code 的用户粘性为什么高？不是因为模型最强（虽然确实强），而是因为它<strong>嵌入了开发者的日常工作流</strong>，产出可预期，用久了越来越懂你的项目。这就是信任 + 留存飞轮。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- #6 老张 回复 -->
+    <div class="message" id="msg-6">
+      <div class="msg-left"><div class="msg-avatar avatar-lz">老</div><span class="msg-floor">#6</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">老张</span>
+          <span class="msg-role">AI 产品架构</span>
+          <span class="msg-time">04.07 16:12</span>
+        </div>
+        <div class="msg-text">
+          <div class="msg-quote">何明：它是"模型公司"的视角，不是"AI 产品公司"的视角。</div>
+          <p>这句话点到了核心。原题的五要素确实是 foundation model 公司的竞争框架。但 2025 年之后，<em>大部分新机会已经在应用层了</em>。</p>
+          <p>我改一下我的排序——加一个前提条件：<strong>如果你做的是应用层 AI 产品</strong>，那排序应该是：场景定义 > 数据飞轮 > 分发/嵌入能力 > 用户信任 > 工程能力 > 模型选择。注意"模型选择"不是"模型研发"，因为应用层公司的策略应该是选最合适的模型，而不是自己练。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- #7 陈静 补充 -->
+    <div class="message" id="msg-7">
+      <div class="msg-left"><div class="msg-avatar avatar-cj">陈</div><span class="msg-floor">#7</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">陈静</span>
+          <span class="msg-role">数据科学</span>
+          <span class="msg-time">04.07 16:40</span>
+        </div>
+        <div class="msg-text">
+          <p>补一个反面视角：如果你做的是<strong>基座模型</strong>（foundation model），排序完全不同：</p>
+          <div class="ranking">
+            <div class="ranking-item"><span class="ranking-num">#1</span><strong>资本（卡 + 钱）</strong> — 没有几十亿美金你连牌桌都上不了</div>
+            <div class="ranking-item"><span class="ranking-num">#2</span><strong>数据</strong> — 高质量训练数据已经是稀缺资源</div>
+            <div class="ranking-item"><span class="ranking-num">#3</span><strong>人才密度</strong> — 顶尖研究员的 leverage 极大</div>
+            <div class="ranking-item"><span class="ranking-num">#4</span><strong>工程基建</strong> — 训练稳定性、分布式效率</div>
+            <div class="ranking-item"><span class="ranking-num">#5</span><strong>算法创新</strong> — 偶尔一个突破可以弯道超车</div>
+          </div>
+          <p>所以<em>不同赛道，答案完全不同</em>。原题的排序可能更适合基座模型公司。我们讨论的应用层排序是另一回事。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- #8 何明 -->
+    <div class="message" id="msg-8">
+      <div class="msg-left"><div class="msg-avatar avatar-hm">何</div><span class="msg-floor">#8</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">何明</span>
+          <span class="msg-role">投资人视角</span>
+          <span class="msg-time">04.07 17:05</span>
+        </div>
+        <div class="msg-text">
+          <p>陈静把问题拆清楚了。我再加一层：<strong>什么时候该做模型，什么时候该做应用？</strong></p>
+          <p>现在我看到最多的失败案例是——明明应该做应用层，非要自己训模型，结果钱烧完了模型也没训出来，场景也没跑通。另一类失败是——明明手里有独家数据和场景理解，却只做了一个"GPT wrapper"，没有把数据飞轮跑起来。</p>
+          <p><em>认清自己在哪一层</em>，可能比排序更重要。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- #9 文心 总结 -->
+    <div class="message" id="msg-9">
+      <div class="msg-left"><div class="msg-avatar avatar-wx">文</div><span class="msg-floor">#9</span></div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-name">文心</span>
+          <span class="msg-role">话题发起人</span>
+          <span class="msg-tag">总结</span>
+          <span class="msg-time">04.07 18:00</span>
+        </div>
+        <div class="msg-text">
+          <p>这个讨论比我预想的有意思很多。把大家的观点综合一下，我看到了几个共识和几个分歧。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 阶段性结论 -->
+  <section class="conclusion">
+    <div class="conclusion-label">阶段性共识 · 待继续</div>
+    <div class="conclusion-text">
+      <p><strong>共识一</strong>：原题的排序（时间 > 数据 > 卡 > 工程 > 算法）更适用于基座模型公司。对于应用层 AI 产品，需要一套完全不同的框架。</p>
+      <p style="margin-top:10px"><strong>共识二</strong>：「场景定义能力」和「数据飞轮」是所有人排序中最高频的前两名。找对场景 × 跑起数据闭环，是 AI 产品最核心的竞争力。</p>
+      <p style="margin-top:10px"><strong>共识三</strong>：模型能力正在快速商品化。应用层公司应该选模型而非练模型，竞争力在模型之上。</p>
+      <p style="margin-top:10px"><strong>分歧</strong>：「用户信任」和「分发能力」谁更重要？前者是产品侧视角（先做好再传播），后者是增长侧视角（先铺开再优化）。这个问题留给下一期继续。</p>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="colophon">
+    <div class="colophon-left">The Council · Issue 05 · Topic 01</div>
+    <div class="colophon-right">「好的讨论不给答案，给更好的问题。」</div>
+  </footer>
+
+</div>
+
+<script>
+  // 滚动入场动画
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.message').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  }
+
+  // 回到顶部按钮
+  const backBtn = document.querySelector('.back-to-top');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        if (window.scrollY > 600) {
+          backBtn.classList.add('visible');
+        } else {
+          backBtn.classList.remove('visible');
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  backBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<!-- 悬浮回到顶部按钮 -->
+<button class="back-to-top" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+</body>
+</html>
